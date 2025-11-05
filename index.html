@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gold Luxury Republic — Loading Screen</title>
+  <style>
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(ellipse at center, rgba(20,20,20,1) 0%, rgba(6,6,6,1) 70%);
+      color:#f7f5ef;
+      overflow:hidden;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Sci‑Fi animated starfield */
+    .stars{position:absolute;inset:0;z-index:0;}
+    .stars:after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 10% 20%, rgba(255,255,255,0.06) 0 1px, transparent 2px), radial-gradient(circle at 40% 70%, rgba(255,255,255,0.04) 0 1px, transparent 2px);opacity:0.9;filter:blur(0.4px);}
+    .scanlines{position:absolute;inset:0;z-index:1;opacity:0.03;background-image:linear-gradient(transparent 50%, rgba(255,255,255,0.03) 50%);background-size:100% 3px;}
+
+    /* Main container */
+    .wrap{position:relative;z-index:2;height:100vh;display:flex;align-items:center;justify-content:center;padding:40px}
+    .card{width:980px;max-width:94%;min-height:520px;background:linear-gradient(180deg, rgba(10,10,10,0.55), rgba(5,5,5,0.6));border-radius:18px;padding:28px;box-shadow:0 10px 60px rgba(0,0,0,0.75);overflow:hidden;border:1px solid rgba(255,215,0,0.06)}
+
+    /* Header */
+    .top{display:flex;gap:18px;align-items:center}
+    .emblem{width:120px;height:120px;flex:0 0 120px;display:flex;align-items:center;justify-content:center}
+    .title{flex:1}
+    .title h1{font-size:28px;letter-spacing:1px;margin-bottom:6px;color:#ffd66b;text-shadow:0 2px 14px rgba(255,200,80,0.06)}
+    .title p{opacity:0.85;font-size:13px}
+
+    /* rotating emblem */
+    .emblem svg{width:100%;height:100%;transform-origin:center center;animation:spin 12s linear infinite}
+    @keyframes spin{0%{transform:rotateY(0) rotate(0)}50%{transform:rotateY(180deg) rotate(180deg)}100%{transform:rotateY(360deg) rotate(360deg)}}
+
+    /* silhouettes area */
+    .scene{position:relative;margin-top:18px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));height:240px}
+    .silhouettes{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:22px;pointer-events:none}
+    .silhouette{width:24%;min-width:140px;opacity:0.12;filter:drop-shadow(0 6px 10px rgba(0,0,0,0.6));transform:translateY(30px);animation:rise 1.2s ease-out forwards}
+    .silhouette:nth-child(1){animation-delay:.25s}
+    .silhouette:nth-child(2){animation-delay:.4s}
+    .silhouette:nth-child(3){animation-delay:.6s}
+    .silhouette:nth-child(4){animation-delay:.8s}
+    @keyframes rise{to{transform:translateY(0);opacity:1}}
+
+    /* titles under silhouettes */
+    .roles{display:flex;justify-content:space-between;margin-top:12px}
+    .roles div{width:24%;min-width:140px;text-align:center;font-size:12px;opacity:0.9}
+
+    /* progress area */
+    .loader{margin-top:18px}
+    .progress{height:14px;border-radius:999px;background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));overflow:hidden;border:1px solid rgba(255,215,0,0.06)}
+    .progress > i{display:block;height:100%;width:0%;background:linear-gradient(90deg, #ffd66b 0%, #fff3d0 50%, #ffd66b 100%);box-shadow:0 6px 18px rgba(255,180,40,0.08), inset 0 -6px 18px rgba(0,0,0,0.12);transition:width 0.35s cubic-bezier(.2,.9,.3,1)}
+    .meta{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;opacity:0.9}
+
+    /* sidebar info */
+    .info{position:absolute;right:28px;top:28px;background:rgba(0,0,0,0.28);padding:12px;border-radius:10px;border:1px solid rgba(255,215,0,0.05);backdrop-filter:blur(6px);width:230px}
+    .info h3{color:#ffd66b;font-size:13px;margin-bottom:8px}
+    .info ul{list-style:none;font-size:13px}
+    .info li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.02)}
+
+    /* footer */
+    .foot{margin-top:16px;display:flex;align-items:center;justify-content:space-between}
+    .cta{font-size:13px;opacity:0.95}
+    .small{font-size:12px;opacity:0.7}
+
+    /* responsive tweaks */
+    @media (max-width:720px){.silhouette{display:none}.info{position:static;margin-top:14px;width:auto}}
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="scanlines"></div>
+
+  <div class="wrap">
+    <div class="card" role="dialog" aria-label="Gold Luxury Republic loading screen">
+      <div class="top">
+        <div class="emblem" title="Emblem of the Republic">
+          <!-- Stylized Republic Emblem (SVG) -->
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ffd66b"/><stop offset="1" stop-color="#fff3d0"/></linearGradient>
+              <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <g transform="translate(100,100)" filter="url(#glow)">
+              <circle r="64" fill="url(#g1)" opacity="0.12"/>
+              <circle r="46" fill="none" stroke="url(#g1)" stroke-width="6"/>
+              <g transform="scale(0.8)">
+                <path d="M0-34 L12 8 L34 12 L14 30 L18 58 L0 42 L-18 58 L-14 30 L-34 12 L-12 8 Z" fill="url(#g1)" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="title">
+          <h1>Gold Luxury Republic</h1>
+          <p>Добро пожаловать на сервер Star Wars — Gold Luxury Republic. Подключение к галактической сети...</p>
+        </div>
+
+        <div class="info" aria-hidden="false">
+          <h3>Подразделения</h3>
+          <ul>
+            <li>• 91</li>
+            <li>• СТ</li>
+            <li>• 21</li>
+            <li>• Гвардия</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="scene" role="img" aria-label="Клоны и джедаи на фоне">
+        <div class="silhouettes">
+          <!-- stylized silhouettes (inline SVG shapes) -->
+          <div class="silhouette" title="Клон">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M20 180 Q40 50 100 50 Q160 50 180 180 Z" fill="#000"/></svg>
+          </div>
+          <div class="silhouette" title="Клон">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M20 180 Q50 60 100 60 Q150 60 180 180 Z" fill="#000"/></svg>
+          </div>
+          <div class="silhouette" title="Джедай">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M40 180 Q80 40 100 48 Q120 40 160 180 Z" fill="#000"/></svg>
+          </div>
+          <div class="silhouette" title="Джедай">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M20 180 Q50 60 100 70 Q150 60 180 180 Z" fill="#000"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="roles">
+        <div>91</div>
+        <div>СТ</div>
+        <div>21</div>
+        <div>Гвардия</div>
+      </div>
+
+      <div class="loader">
+        <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+        <div class="meta">
+          <div id="status">Загрузка модулей...</div>
+          <div id="percent">0%</div>
+        </div>
+
+        <div class="foot">
+          <div class="cta">Подайте заявку: Командир | Администратор | Ивентолог</div>
+          <div class="small">Мы всегда рады вам и вашей поддержке! Играйте вместе с нами.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Optional background audio: place "scifi_ambient.mp3" alongside this HTML file and uncomment the <audio> tag below if you want music. -->
+  <!-- <audio id="bgm" src="scifi_ambient.mp3" loop preload="auto"></audio> -->
+
+  <script>
+    // Simulated loading progress (suitable for Garry's Mod loading screen usage)
+    (function(){
+      const bar = document.getElementById('bar');
+      const percent = document.getElementById('percent');
+      const status = document.getElementById('status');
+      let p = 0;
+
+      const steps = [
+        {t: 'Инициализация библиотек...', d:200},
+        {t: 'Загрузка моделей клонов...', d:800},
+        {t: 'Применение конфигурации серверов...', d:600},
+        {t: 'Подключение к базе данных...', d:700},
+        {t: 'Финализация...', d:400}
+      ];
+
+      function nextStep(i){
+        if(i>=steps.length){
+          // finish
+          status.textContent = 'Готово. Входим в игру...';
+          p = 100; updateBar();
+          setTimeout(()=>{
+            // In GMod you might trigger a fade out / close the loading panel here
+            status.textContent = 'Соединение установлено.';
+          },700);
+          return;
+        }
+        status.textContent = steps[i].t;
+        const start = p;
+        const target = Math.min(98, start + Math.floor(Math.random()*12)+8);
+        const duration = steps[i].d;
+        const startTime = Date.now();
+        const tick = setInterval(()=>{
+          const now = Date.now();
+          const t = Math.min(1, (now-startTime)/duration);
+          p = Math.floor(start + (target-start)*t);
+          updateBar();
+          if(t>=1){clearInterval(tick);setTimeout(()=>nextStep(i+1),220);}
+        },30);
+      }
+
+      function updateBar(){
+        bar.style.width = p+'%';
+        percent.textContent = p+'%';
+      }
+
+      // Start loading after short delay for effect
+      setTimeout(()=>nextStep(0),650);
+
+      // Optional: autoplay audio if present and allowed
+      // const bgm = document.getElementById('bgm'); if(bgm){bgm.volume=0.28; bgm.play().catch(()=>{/*autoplay blocked*/})}
+
+      // Accessibility: allow keyboard to fast-forward (for testing)
+      document.addEventListener('keydown', (e)=>{ if(e.key===' '){ p = Math.min(100,p+10); updateBar(); }});
+    })();
+  </script>
+</body>
+</html>
